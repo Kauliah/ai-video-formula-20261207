@@ -18,6 +18,10 @@ CARRY: seed+ref+voice+style never change; check each scene vs the sheet first.""
 
 
 def main() -> None:
+    # Gate: the bounty scorer accepts 1-1000 UTF-8 chars; refuse to write
+    # an out-of-range formula rather than submit an invalid entry.
+    if not 1 <= len(FORMULA) <= 1000:
+        raise SystemExit(f"formula is {len(FORMULA)} chars, must be 1-1000")
     out = Path("/output/entry.txt")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(FORMULA, encoding="utf-8")
